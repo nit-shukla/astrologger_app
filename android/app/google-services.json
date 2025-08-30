@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "405823646428",
+    "project_id": "astroyoni-app",
+    "storage_bucket": "astroyoni-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405823646428:android:fb025b3e1526970b372219",
+        "android_client_info": {
+          "package_name": "com.astroyoni.userapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1Vn2kPaQvmYdszMlhkwKDgOfCj5eqz3Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
