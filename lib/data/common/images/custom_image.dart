@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -149,28 +148,40 @@ class CustomNetworkImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRRect(
         borderRadius: BorderRadius.circular(radius),
-        child:
-            // CachedNetworkImage(imageUrl: imageUrl, height: height, width: width, fit: fit,
-            //   fadeInDuration: const Duration(seconds: 1),
-            //   // placeholder: (context, url) => const Center(
-            //   // child: CircularProgressIndicator(color: TColors.primary,
-            //   // ),
-            // // ),
-            //   errorWidget: (context, url, error) =>  Center(
-            //   child: ClipRRect(
-            //     borderRadius: BorderRadius.circular(radius),
-            //     child: Image.asset('assets/images/user.jpeg' ,
-            //       height: height,
-            //       width: width,
-            //     ),
-            //   )
-            // ),
-            // )
-            Image.network(
+        child: Image.network(
           imageUrl,
           height: height,
           width: width,
           fit: fit,
+          loadingBuilder: (context, child, loadingProgress) {
+            if (loadingProgress == null) return child;
+            return Container(
+              height: height,
+              width: width,
+              color: Colors.grey.shade200,
+              child: const Center(
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                ),
+              ),
+            );
+          },
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              height: height,
+              width: width,
+              color: Colors.grey.shade200,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(radius),
+                child: Image.asset(
+                  'assets/images/user.jpeg',
+                  height: height,
+                  width: width,
+                  fit: fit,
+                ),
+              ),
+            );
+          },
         ));
   }
 }

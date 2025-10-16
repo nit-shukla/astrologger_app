@@ -62,25 +62,26 @@ class _SkillFilterChipsState extends State<SkillFilterChips> {
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(25),
-                      border: Border.all(color: AppTheme.primaryColor),
+                      border: Border.all(color: AppTheme.filtercontainercolor,width: 0.5  ),
                     ),
                     child: const Center(
                       child: Row(
                         children: [
                           Icon(Iconsax.setting_4,
-                              color: AppTheme.primaryColor, size: 16),
+                              color: AppTheme.walletchangeColor, size: 16),
                           SizedBox(width: 6),
                           CustomText(
                             textKey: "Filter",
-                            color: AppTheme.primaryColor,
-                            fontSize: 14,
+                            color: AppTheme.walletchangeColor,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500
                           ),
                         ],
                       ),
                     ),
                   ),
                 ),
-                const VerticalDivider(color: Colors.grey),
+                const VerticalDivider(color: AppTheme.filtercontainercolor),
               ],
             ),
           ),
@@ -102,7 +103,7 @@ class _SkillFilterChipsState extends State<SkillFilterChips> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 2),
                 itemCount: skills.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                separatorBuilder: (_, __) => const SizedBox(width: 4.87),
                 itemBuilder: (_, index) {
                   final skill = skills[index];
                   final bool isAll = skill.id == 0;
@@ -115,7 +116,8 @@ class _SkillFilterChipsState extends State<SkillFilterChips> {
                   // Safe icon/color index
                   final safeIndex =
                       min(index, LocalDataSource().expertiseList.length - 1);
-                  final chipColor = isSelected ? Colors.white : Colors.black87;
+                  final chipColor = isSelected ? AppTheme.primaryColor : AppTheme.walletchangeColor;
+                  //Colors.black87;
                   final borderColor =
                       isSelected ? Colors.transparent : AppTheme.border;
 
@@ -125,16 +127,21 @@ class _SkillFilterChipsState extends State<SkillFilterChips> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 13, vertical: 2),
                       decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppTheme.primaryColor
-                            : Colors.grey.shade50,
-                        border: Border.all(color: borderColor),
+                        // color: isSelected
+                        //     ? AppTheme.primaryColor
+                        //     : Colors.grey.shade50,
+
+                        border: Border.all(
+                          color: isSelected
+                               ? AppTheme.primaryColor
+                                 : AppTheme.border2
+                        ),
                         borderRadius: BorderRadius.circular(25.0),
                       ),
                       child: Row(
                         children: [
                           CustomImage(
-                            color: isSelected ? Colors.white : null,
+                            color: isSelected ? AppTheme.primaryColor : null,
                             isNetwork: skill.name == 'All' ? false : true,
                             imageUrl: skill.image ?? '',
                             width: 20,

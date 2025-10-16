@@ -37,30 +37,36 @@ class SettingsScreen extends StatelessWidget {
                     onTap: () {
                       Get.to(() => const SupportScreen());
                     },
-                    title: const CustomText(textKey: "Support"),
+                    title: const CustomText(textKey: "Support",fontSize: 15,),
                   ),
                   ListTile(
                       onTap: () async {
                         final Uri url = Uri.parse(
-                            "https://play.google.com/store/apps/details?id=com.astroyoni.astrologerapp");
+                            "https://play.google.com/store/apps/details?id=com.astroyoni.userapp");
                         if (!await launchUrl(url,
                             mode: LaunchMode.externalApplication)) {
                           throw Exception('Could not launch $url');
                         }
                       },
-                      title: const CustomText(textKey: "Give us feedback")),
+                      title: const CustomText(textKey: "Give us feedback",fontSize: 15,)),
                   ListTile(
                       onTap: () {
-                        Get.to(() => const TermsAndConditionsScreen());
+                        Get.to(() => const TermsAndConditionsScreen(
+                          url: "https://www.astroyoni.com/privacy-policy",
+                          title: "Terms and Conditions",
+
+
+                        ));
                       },
+
                       title: const CustomText(
-                        textKey: "Terms and Conditions",
+                        textKey: "Terms and Conditions",fontSize: 15,
                       )),
                   ListTile(
                       onTap: () {
                         Get.to(() => const PrivacyPolicyScreen());
                       },
-                      title: const CustomText(textKey: "Privacy Policy")),
+                      title: const CustomText(textKey: "Privacy Policy",fontSize: 15,)),
                   if (controller.isLogin.value)
                     ListTile(
                         onTap: () {
@@ -129,7 +135,7 @@ class _NotificationToggleState extends State<NotificationToggle> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          CustomText(textKey: title),
+          CustomText(textKey: title,fontSize: 15,),
           Transform.scale(
             scale: 0.8,
             child: Switch(
@@ -340,7 +346,7 @@ class _OverlayPermissionToggleState extends State<OverlayPermissionToggle> {
           children: [
             Row(
               children: [
-                CustomText(textKey: title),
+                CustomText(textKey: title,fontSize: 15,),
                 IconButton(
                   icon: const Icon(Icons.info_outline, size: 18, color: Colors.grey),
                   onPressed: _showHintDialog, // 👈 show steps

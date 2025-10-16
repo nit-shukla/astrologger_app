@@ -126,7 +126,7 @@ class WalletScreen extends StatelessWidget {
                           15000
                         ])
                           SizedBox(
-                            width: Get.width * 0.27,
+                           // width: Get.width * 0.27,
                             height: 45,
                             child: OutlinedButton(
                               style: OutlinedButton.styleFrom(
@@ -135,13 +135,16 @@ class WalletScreen extends StatelessWidget {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),
+
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                               ),
+
                               onPressed: () {
                                 amountController.text = amount.toString();
                               },
                               child: CustomText(
                                 textKey: "₹$amount",
-                                fontSize: 14,
+                                fontSize: 14,maxLine: 1,
                               ),
                             ),
                           ),
@@ -166,7 +169,7 @@ class WalletScreen extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 70),
 
                     // Add Money Button
                     SizedBox(

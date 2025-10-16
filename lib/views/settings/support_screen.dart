@@ -60,7 +60,7 @@ class SupportScreen extends StatelessWidget {
               _buildContactOption(
                 icon: Icons.email,
                 title: "Email Us",
-                subtitle: "support@astroyoni.com",
+                subtitle: "astroyonipvtltd@gmail.com",
                 onTap: () => _launchEmail(),
               ),
 

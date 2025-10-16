@@ -22,7 +22,8 @@ class CustomChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primaryColor : AppTheme.primaryColor.withOpacity(0.1),
+          color: isSelected ? AppTheme.languageSelectedColor : Colors.white,
+          //AppTheme.primaryColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(30),
           border: Border.all(color: AppTheme.primaryColor),
         ),
@@ -33,14 +34,14 @@ class CustomChip extends StatelessWidget {
               child: CustomText(
                 textKey: label,
                 fontSize: 14,
-                color: isSelected ? Colors.white : AppTheme.primaryColor,
+                color: isSelected ? AppTheme.primaryColor : AppTheme.primaryColor,
               ),
             ),
             const SizedBox(width: 6),
             Icon(
               isSelected ? Icons.check : Icons.add,
               size: 14,
-              color: isSelected ? Colors.white : AppTheme.primaryColor,
+              color: isSelected ? AppTheme.primaryColor : AppTheme.primaryColor,
             )
           ],
         ),

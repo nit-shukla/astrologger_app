@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
+import '../theme/app_theme.dart';
+
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
 
@@ -34,6 +36,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return Scaffold(
       appBar:  AdditionalAppBar(
         title: 'History',
+
         // action: [
         //   if(controller.tabController.index !=0 )
         //    PopupMenuButton<String>(
@@ -110,10 +113,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
               
               child: TabBar(
                 controller: controller.tabController,
-                indicatorColor: const Color(0xFFB84318),
-                labelColor: const Color(0xFFB84318),
+                indicatorColor: AppTheme.primaryColor,
+                //const Color(0xFFB84318),
+                labelColor: AppTheme.primaryColor,
+                //const Color(0xFFB84318),
                 unselectedLabelColor: Colors.grey,
                 indicatorSize: TabBarIndicatorSize.tab,
+                labelPadding: const EdgeInsets.symmetric(horizontal: 14),
+                labelStyle: const TextStyle( // selected tab style
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
                 tabs: const [
                   Tab(text: 'Chat'),
                   Tab(text: 'Call'),
@@ -127,6 +137,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           // Tab Bar View
           Expanded(
             child: TabBarView(
+
               controller: controller.tabController,
               children:  [
                 RequestedChatHistoryScreen(),

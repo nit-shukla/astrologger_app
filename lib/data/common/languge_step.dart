@@ -37,7 +37,7 @@ class _LanguageStepState extends State<LanguageStep> {
             children: [
               if (widget.isShowTitle)
                 const CustomText(
-                  textKey: "Select the languages you know",
+                  textKey: "Select the languages?",
                   fontSize: 20,
                   fontWeight: FontWeight.w500,
                   color: AppTheme.primaryColor,

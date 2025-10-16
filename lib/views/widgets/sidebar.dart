@@ -23,22 +23,22 @@ class Sidebar extends StatelessWidget {
     AuthController auth = Get.put(AuthController());
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AdditionalAppBar(
-        title: 'Profile',
-        leading: IconButton(
-            onPressed: () {
-              Get.back();
-            },
-            icon: const Icon(
-              Iconsax.close_circle,
-              color: Colors.black,
-              size: 25,
-            )),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Obx(
-          () => SingleChildScrollView(
+      // appBar: AdditionalAppBar(
+      //   title: 'Profile',
+      //   leading: IconButton(
+      //       onPressed: () {
+      //         Get.back();
+      //       },
+      //       icon: const Icon(
+      //         Iconsax.close_circle,
+      //         color: Colors.black,
+      //         size: 25,
+      //       )),
+      // ),
+      body: Obx(
+        () => SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 50),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -46,7 +46,7 @@ class Sidebar extends StatelessWidget {
                   decoration: BoxDecoration(
                       color: AppTheme.primaryColor.withOpacity(0.1)),
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.all(16),
                     child: InkWell(
                       onTap: () {
                         Get.to(() => const EditProfilePage());
@@ -100,15 +100,24 @@ class Sidebar extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const Icon(Icons.arrow_forward_ios,
-                              size: 18, color: Colors.grey),
+                          // const Icon(Icons.close,
+                          //     size: 20, color: Colors.black),
+                    IconButton(
+                            onPressed: () {
+                              Get.back();
+                            },
+                            icon: const Icon(
+                              Iconsax.close_circle,
+                              color: Colors.black,
+                              size: 25,
+                            )),
                         ],
                       ),
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 10),
 
                 // Row(
                 //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -124,35 +133,38 @@ class Sidebar extends StatelessWidget {
 
                 // Options List
 
-                ListTile(
-                  title: Row(
-                    children: [
-                      const CustomText(textKey: "My Wallet"),
-                      width20,
-                      Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(color: AppTheme.primaryColor),
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12.0, vertical: 4),
-                          child: CustomText(
-                            textKey:
-                                "₹  ${auth.userModel.value?.walletBalance ?? '0'}",
-                            color: AppTheme.primaryColor,
+                Padding(
+                  padding: const EdgeInsets.only(left: 2),
+                  child: ListTile(
+                    title: Row(
+                      children: [
+                        const CustomText(textKey: "My Wallet",fontSize: 15,),
+                        width20,
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(color: AppTheme.primaryColor),
+                            borderRadius: BorderRadius.circular(30),
                           ),
-                        ),
-                      )
-                    ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12.0, vertical: 4),
+                            child: CustomText(
+                              textKey:
+                                  "₹  ${auth.userModel.value?.walletBalance ?? '0'}",
+                              color: AppTheme.primaryColor,
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                    leading: const Icon(
+                      Iconsax.wallet,
+                      color: AppTheme.primaryColor,
+                    ),
+                    onTap: () {
+                      Get.to(() => WalletScreen());
+                    },
                   ),
-                  leading: const Icon(
-                    Iconsax.wallet,
-                    color: AppTheme.primaryColor,
-                  ),
-                  onTap: () {
-                    Get.to(() => WalletScreen());
-                  },
                 ),
                 // Divider(
                 //   color: Colors.grey.shade300,
@@ -200,52 +212,61 @@ class Sidebar extends StatelessWidget {
                   thickness: 0.5,
                 ),
                 height10,
-                const CustomText(textKey: 'Also Available On'),
-                height15,
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => _launchSocial("facebook"),
-                      child: const CustomImage(
-                        height: 35,
-                        width: 35,
-                        imageUrl: 'assets/images/Facebook.svg',
-                      ),
-                    ),
-                    width5,
-                    GestureDetector(
-                      onTap: () => _launchSocial("instagram"),
-                      child: const CustomImage(
-                        height: 35,
-                        width: 35,
-                        imageUrl: 'assets/images/instagram.svg',
-                      ),
-                    ),
-                    width5,
-                    // GestureDetector(
-                    //   onTap: () => _launchSocial("linkedin"),
-                    //   child: const CustomImage(
-                    //     height: 35,
-                    //     width: 35,
-                    //     imageUrl: 'assets/images/linkedin.svg',
-                    //   ),
-                    // ),
-                    // width5,
-                    GestureDetector(
-                      onTap: () => _launchSocial("youtube"),
-                      child: const CustomImage(
-                        height: 35,
-                        width: 35,
-                        imageUrl: 'assets/images/youtube.svg',
-                      ),
-                    ),
-                  ],
+                Padding(
+                  padding: const EdgeInsets.only(left: 16),
+                  child: const CustomText(textKey: 'Also Available On'),
                 ),
                 height15,
-                const CustomText(
-                  textKey: 'Version 1.0.0  ',
-                  color: Colors.green,
-                  fontSize: 14,
+                Padding(
+                  padding: const EdgeInsets.only(left: 16),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => _launchSocial("facebook"),
+                        child: const CustomImage(
+                          height: 35,
+                          width: 35,
+                          imageUrl: 'assets/images/Facebook.svg',
+                        ),
+                      ),
+                      width5,
+                      GestureDetector(
+                        onTap: () => _launchSocial("instagram"),
+                        child: const CustomImage(
+                          height: 35,
+                          width: 35,
+                          imageUrl: 'assets/images/instagram.svg',
+                        ),
+                      ),
+                      width5,
+                      // GestureDetector(
+                      //   onTap: () => _launchSocial("linkedin"),
+                      //   child: const CustomImage(
+                      //     height: 35,
+                      //     width: 35,
+                      //     imageUrl: 'assets/images/linkedin.svg',
+                      //   ),
+                      // ),
+                      // width5,
+                      GestureDetector(
+                        onTap: () => _launchSocial("youtube"),
+                        child: const CustomImage(
+                          height: 35,
+                          width: 35,
+                          imageUrl: 'assets/images/youtube.svg',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                height15,
+                Padding(
+                  padding: const EdgeInsets.only(left: 16),
+                  child: const CustomText(
+                    textKey: 'Version 1.0.0  ',
+                    color: Colors.green,
+                    fontSize: 14,
+                  ),
                 ),
               ],
             ),

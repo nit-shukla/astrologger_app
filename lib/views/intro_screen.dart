@@ -48,7 +48,7 @@ class IntroScreen extends StatelessWidget {
                         child: const CustomText(
                           textKey: "Skip",
                           color: Colors.deepOrange,
-                          fontSize: 20,
+                          fontSize: 19,
                         ),
                       ),
                     ),
@@ -90,7 +90,7 @@ class IntroScreen extends StatelessWidget {
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              vertical: 40, horizontal: 20),
+                              vertical: 30, horizontal: 20),
                           decoration: const BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.only(
@@ -108,7 +108,7 @@ class IntroScreen extends StatelessWidget {
                               RichText(
                                   text: TextSpan(
                                 text: 'By signing up, you agree to our ',
-                                style: const TextStyle(color: Colors.grey),
+                                style: const TextStyle(color: Colors.grey,fontSize: 13),
                                 children: [
                                   TextSpan(
                                     text: 'Terms of Use',
@@ -116,7 +116,10 @@ class IntroScreen extends StatelessWidget {
                                     recognizer: TapGestureRecognizer()
                                       ..onTap = () {
                                         Get.to(() =>
-                                            const TermsAndConditionsScreen()); // Replace with your actual screen
+                                            const TermsAndConditionsScreen(
+                                              url: "https://www.astroyoni.com/privacy-policy",
+                                              title: "Terms and Conditions",
+                                            )); // Replace with your actual screen
                                       },
                                   ),
                                   const TextSpan(text: ' and '),
@@ -138,42 +141,49 @@ class IntroScreen extends StatelessWidget {
                                 children: [
                                   Column(children: [
                                     Icon(
-                                      Icons.verified,
-                                      color: Colors.green,
-                                      size: 40,
+                                      Icons.verified_user,
+                                      color: Color(0xffC2B1AA),
+                                      size: 24,
                                     ),
                                     SizedBox(
                                       height: 10,
                                     ),
                                     CustomText(
                                         textKey: "Verified Astrologers",
-                                        color: AppTheme.primaryColor,
+                                        color:  Color(0xffC2B1AA),
                                         fontSize: 10),
                                   ]),
                                   Column(children: [
-                                    Icon(
-                                      Icons.lock,
-                                      color: Colors.red,
-                                      size: 40,
+                                    CustomText(
+                                      textKey: "100%",
+                                      fontSize: 21,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xffC2B1AA),
                                     ),
+                                    // Icon(
+                                    //   I,
+                                    //   color: Color(0xffC2B1AA),
+                                    //   size: 40,
+                                    // ),
                                     SizedBox(
                                       height: 10,
                                     ),
                                     CustomText(
-                                      textKey: "100% Privacy",
+                                      textKey: "Privacy",
                                       fontSize: 10,
-                                      color: AppTheme.primaryColor,
+                                     // fontWeight: FontWeight.bold,
+                                      color: Color(0xffC2B1AA),
                                     ),
                                   ]),
                                   Column(children: [
-                                    Icon(Icons.emoji_emotions,
-                                        size: 40, color: Colors.orange),
+                                    Icon(Icons.emoji_emotions_outlined,
+                                        size: 25, color:  Color(0xffC2B1AA)),
                                     SizedBox(
                                       height: 10,
                                     ),
                                     CustomText(
                                         textKey: "Happy Customers",
-                                        color: AppTheme.primaryColor,
+                                        color:  Color(0xffC2B1AA),
                                         fontSize: 10),
                                   ]),
                                 ],

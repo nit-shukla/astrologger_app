@@ -347,7 +347,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 title: const CustomText(textKey: "Give us feedback")),
                ListTile(
                   onTap: (){
-                    Get.to(const TermsAndConditionsScreen());
+                    Get.to(const TermsAndConditionsScreen(
+                      url: "https://www.astroyoni.com/privacy-policy",
+                      title: "Terms and Conditions",
+                    ));
                   },
                   title: const CustomText(textKey: "Terms and Conditions" , 
                    

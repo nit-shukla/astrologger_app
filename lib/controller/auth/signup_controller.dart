@@ -206,12 +206,12 @@ class AuthController extends GetxController {
       request.fields['_method'] = 'put';
       request.fields['name'] = name.text;
       request.fields['gender'] = gender.value.toLowerCase();
-      
-      if(isFirst){
-        if(exactTimeUnknown.value){
+
+      if (isFirst) {
+        if (exactTimeUnknown.value) {
           request.fields['dob_time'] = "12:00:00";
         }
-      }else{
+      } else {
         request.fields['dob_time'] = birthTime.text;
       }
 

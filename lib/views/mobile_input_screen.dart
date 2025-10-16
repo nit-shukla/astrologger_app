@@ -57,7 +57,7 @@ class _MobileInputScreenState extends State<MobileInputScreen> {
             const SizedBox(height: 16),
             const CustomText(
               textKey: "Enter your mobile number!",
-              fontSize: 24,
+              fontSize: 22,
               fontWeight: FontWeight.w500,
             ),
             const SizedBox(height: 15),
@@ -73,7 +73,12 @@ class _MobileInputScreenState extends State<MobileInputScreen> {
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
                                   Get.to(() =>
-                                      const TermsAndConditionsScreen()); // Replace with your actual screen
+                                      const TermsAndConditionsScreen(
+                                        url: "https://www.astroyoni.com/privacy-policy",
+                                        title: "Terms and Conditions",
+                                      )); // Replace with your actual screen
+
+
                                 },
                             ),
                             const TextSpan(text: ' and '),

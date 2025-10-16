@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:scroll_datetime_picker/scroll_datetime_picker.dart';
 import 'package:http/http.dart' as http;
+
 class EnterDetailsPage extends StatefulWidget {
   const EnterDetailsPage({super.key});
 
@@ -35,31 +36,26 @@ class EnterDetailsPageState extends State<EnterDetailsPage> {
   ];
 
   void _nextPage() {
-     if(_currentStep == 0){
-        if(auth.name.text.isEmpty){
-         Utils.showToast("Please enter your name" , isSuccess: false);
-          return;
-        }
-      }
-      else if(_currentStep == 1 && auth.gender.isEmpty){
-        
-        Utils.showToast("Please select your gender" , isSuccess: false);
-        return;
-      }else if(_currentStep == 4 && auth.birthPlace.text.isEmpty){
-        Utils.showToast("Please enter your place of birth" , isSuccess: false);
+    if (_currentStep == 0) {
+      if (auth.name.text.isEmpty) {
+        Utils.showToast("Please enter your name", isSuccess: false);
         return;
       }
-      
+    } else if (_currentStep == 1 && auth.gender.isEmpty) {
+      Utils.showToast("Please select your gender", isSuccess: false);
+      return;
+    } else if (_currentStep == 4 && auth.birthPlace.text.isEmpty) {
+      Utils.showToast("Please enter your place of birth", isSuccess: false);
+      return;
+    }
+
     if (_currentStep < _formSteps.length - 1) {
-      
       setState(() => _currentStep++);
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
-    } else if (_currentStep == _formSteps.length - 1) {
-      
-    }
+    } else if (_currentStep == _formSteps.length - 1) {}
   }
 
   void _previousPage() {
@@ -129,7 +125,7 @@ class EnterDetailsPageState extends State<EnterDetailsPage> {
                                 Padding(
                                   padding: EdgeInsets.symmetric(vertical: 10),
                                   child: CustomText(
-                                    textKey: "Submit",
+                                    textKey: "Let’s go",
                                     color: Colors.white,
                                     fontSize: 16,
                                   ),
@@ -280,28 +276,29 @@ class _GenderStepState extends State<GenderStep> {
   }
 
   Widget genderOption(String gender, IconData icon) {
-
     return Obx(
-      ()=> GestureDetector(
-          onTap: () {
-            auth.gender.value = gender;
-          },
-          child: Column(
-            children: [
-              CircleAvatar(
-                radius: 50,
-                backgroundColor: auth.gender.value == gender
-                    ? AppTheme.primaryColor
-                    : AppTheme.primaryColor.withOpacity(0.1),
-                child: Icon(icon,
-                    color: auth.gender.value == gender ? Colors.white : AppTheme.primaryColor,
-                    size: 50),
-              ),
-              const SizedBox(height: 10),
-              CustomText(
-                  textKey: gender, color: AppTheme.primaryColor, fontSize: 18),
-            ],
-          ),
+      () => GestureDetector(
+        onTap: () {
+          auth.gender.value = gender;
+        },
+        child: Column(
+          children: [
+            CircleAvatar(
+              radius: 50,
+              backgroundColor: auth.gender.value == gender
+                  ? AppTheme.primaryColor
+                  : AppTheme.primaryColor.withOpacity(0.1),
+              child: Icon(icon,
+                  color: auth.gender.value == gender
+                      ? Colors.white
+                      : AppTheme.primaryColor,
+                  size: 50),
+            ),
+            const SizedBox(height: 10),
+            CustomText(
+                textKey: gender, color: AppTheme.primaryColor, fontSize: 18),
+          ],
+        ),
       ),
     );
   }
@@ -314,7 +311,7 @@ class BirthDateStep extends StatefulWidget {
 
 class _BirthDateStepState extends State<BirthDateStep> {
   DateTime time = DateTime(2001, 1, 1);
-final AuthController auth = Get.find();
+  final AuthController auth = Get.find();
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -322,18 +319,17 @@ final AuthController auth = Get.find();
       children: [
         height15,
         CustomText(
-              textKey: "Select your birth date",
-              color: AppTheme.primaryColor,
-              fontSize: 18,
-            ),
-             height15,
+          textKey: "Select your birth date",
+          color: AppTheme.primaryColor,
+          fontSize: 18,
+        ),
+        height15,
         ScrollDateTimePicker(
           itemExtent: 50,
           style: DateTimePickerStyle(
-            activeDecoration: BoxDecoration(
-              border: Border.all(color: AppTheme.primaryColor),
-            )
-          ),
+              activeDecoration: BoxDecoration(
+            border: Border.all(color: AppTheme.primaryColor),
+          )),
           infiniteScroll: true,
           dateOption: DateTimePickerOption(
             dateFormat: DateFormat('yyyy MMM dd'), // ✅ This works now
@@ -344,7 +340,6 @@ final AuthController auth = Get.find();
           onChange: (datetime) => setState(() {
             auth.birthDate.text = datetime.toString().split(' ')[0];
             print("dob = ${auth.birthDate.text}");
-
           }),
         ),
       ],
@@ -363,7 +358,8 @@ class _BirthTimeStepState extends State<BirthTimeStep> {
 
   @override
   Widget build(BuildContext context) {
-    DateTime initialTime = DateTime(2000, 1, 1, selectedTime.hour, selectedTime.minute);
+    DateTime initialTime =
+        DateTime(2000, 1, 1, selectedTime.hour, selectedTime.minute);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -393,18 +389,18 @@ class _BirthTimeStepState extends State<BirthTimeStep> {
             setState(() {
               selectedTime = TimeOfDay.fromDateTime(datetime);
               auth.birthTime.text = DateFormat('hh:mm:ss').format(datetime);
-               print("dob = ${auth.birthTime.text}");
+              print("dob = ${auth.birthTime.text}");
             });
           },
         ),
         Obx(
-          ()=> Row(
+          () => Row(
             children: [
               Checkbox(
                 value: auth.exactTimeUnknown.value,
                 onChanged: (value) {
-                    auth.exactTimeUnknown.value = value ?? false;
-                    print("value - ${auth.exactTimeUnknown.value}");
+                  auth.exactTimeUnknown.value = value ?? false;
+                  print("value - ${auth.exactTimeUnknown.value}");
                 },
                 activeColor: AppTheme.primaryColor,
               ),
@@ -518,10 +514,8 @@ class _BirthPlaceStepState extends State<BirthPlaceStep> {
     final uri = Uri.parse(
         'https://nominatim.openstreetmap.org/search?q=$query&format=json&addressdetails=1&limit=5&countrycodes=in');
 
-    final response = await http.get(
-      uri, headers: {
-      'User-Agent': 'FlutterLocationSearchApp'
-    });
+    final response = await http
+        .get(uri, headers: {'User-Agent': 'FlutterLocationSearchApp'});
 
     if (response.statusCode == 200) {
       final results = json.decode(response.body);
@@ -543,57 +537,57 @@ class _BirthPlaceStepState extends State<BirthPlaceStep> {
     setState(() => suggestions = []);
   }
 
-@override
-Widget build(BuildContext context) {
-  return Padding(
-    padding: const EdgeInsets.symmetric(vertical: 10.0),
-    child: Form(
-      key: auth.formKeyPlace,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "Where were you born?",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w500,
-              color: AppTheme.primaryColor,
-            ),
-          ),
-          const SizedBox(height: 20),
-          TextField(
-            controller: auth.birthPlace,
-            onChanged: _onSearchChanged,
-            decoration: const InputDecoration(
-              hintText: "Enter your birth place",
-              enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: AppTheme.primaryColor),
-              ),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: AppTheme.primaryColor, width: 2),
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10.0),
+      child: Form(
+        key: auth.formKeyPlace,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "Where were you born?",
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w500,
+                color: AppTheme.primaryColor,
               ),
             ),
-          ),
-          if (isLoading)
-            const LinearProgressIndicator(color: AppTheme.primaryColor),
-          const SizedBox(height: 10),
-          // ✅ This Expanded is okay since it's within a Column
-          Expanded(
-            child: ListView.builder(
-              itemCount: suggestions.length,
-              itemBuilder: (context, index) {
-                final place = suggestions[index];
-                return ListTile(
-                  title: Text(place['display_name']),
-                  onTap: () => _selectPlace(place),
-                );
-              },
+            const SizedBox(height: 20),
+            TextField(
+              controller: auth.birthPlace,
+              onChanged: _onSearchChanged,
+              decoration: const InputDecoration(
+                hintText: "Enter your birth place",
+                enabledBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(color: AppTheme.primaryColor),
+                ),
+                focusedBorder: UnderlineInputBorder(
+                  borderSide:
+                      BorderSide(color: AppTheme.primaryColor, width: 2),
+                ),
+              ),
             ),
-          ),
-        ],
+            if (isLoading)
+              const LinearProgressIndicator(color: AppTheme.primaryColor),
+            const SizedBox(height: 10),
+            // ✅ This Expanded is okay since it's within a Column
+            Expanded(
+              child: ListView.builder(
+                itemCount: suggestions.length,
+                itemBuilder: (context, index) {
+                  final place = suggestions[index];
+                  return ListTile(
+                    title: Text(place['display_name']),
+                    onTap: () => _selectPlace(place),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-}
-
+    );
+  }
 }

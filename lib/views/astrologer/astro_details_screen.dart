@@ -75,9 +75,9 @@ class AstrologerDetailsScreen extends StatelessWidget {
                   children: [
                     _buildHeader(astro),
                     const TabBar(
-                      labelColor: AppTheme.primaryColor,
-                      unselectedLabelColor: Colors.grey,
-                      indicatorColor: AppTheme.primaryColor,
+                      labelColor: AppTheme.astrologerExpertiesColor,
+                      unselectedLabelColor: Color(0xff697C8C),
+                      indicatorColor: AppTheme.astrologerExpertiesColor,
                       indicatorSize: TabBarIndicatorSize.tab,
                       tabs: [Tab(text: "About"), Tab(text: "Reviews")],
                     ),
@@ -129,44 +129,38 @@ class AstrologerDetailsScreen extends StatelessWidget {
             fontSize: 16,
           ),
           height20,
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade50,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Colors.grey.shade300),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildStatColumn("${astro.experienceYear ?? '0'} Years", "Exp"),
-                  Container(height: 40, width: 1, color: Colors.grey.shade300),
-                  Column(
-                    children: [
-                      Row(
-                        children: [
-                          CustomText(
-                            textKey: astro.averageRating.toString(),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                            color: Colors.amber,
-                          ),
-                          width5,
-                          const Icon(Icons.star, size: 20, color: Colors.amber),
-                        ],
-                      ),
-                      const CustomText(
-                          textKey: "Ratings",
-                          fontSize: 12,
-                          color: Colors.grey),
-                    ],
-                  ),
-                  Container(height: 40, width: 1, color: Colors.grey.shade300),
-                  _buildStatColumn(astro.totalClient.toString(), "Clients"),
-                ],
-              ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _buildStatColumn("${astro.experienceYear ?? '0'} Years", "Experience"),
+                Container(height: 40, width: 0.5, color: Colors.grey.shade300),
+                Column(
+                  children: [
+                    const CustomText(
+                        textKey: "Ratings",
+                        fontSize: 14,
+                        color: AppTheme.astrologerExColor,fontWeight: FontWeight.w500,),
+                    SizedBox(height: 5,),
+                    Row(
+                      children: [
+                        CustomText(
+                          textKey: astro.averageRating.toString(),
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: AppTheme.astrologerExpertiesColor,
+                        ),
+                        width5,
+                        const Icon(Icons.star, size: 14, color:AppTheme.astrologerExpertiesColor, ),
+                      ],
+                    ),
+
+                  ],
+                ),
+                Container(height: 40, width: 0.5, color: Colors.grey.shade300),
+                _buildStatColumn(astro.totalClient.toString(), "Clients"),
+              ],
             ),
           ),
         ],
@@ -183,6 +177,7 @@ class AstrologerDetailsScreen extends StatelessWidget {
           textKey: astro.serviceDetails?.first.description ?? '',
           fontSize: 14,
           maxLine: 10,
+          color: Color(0xff1F1F1F),
         ),
         height20,
         if (astro.serviceDetails?[0].photos != null &&
@@ -264,12 +259,14 @@ class AstrologerDetailsScreen extends StatelessWidget {
               children: [
                 CustomText(
                   textKey: astro.averageRating.toString(),
-                  fontSize: 45,
+                  fontSize: 40,
                   fontWeight: FontWeight.w400,
+                  color: AppTheme.astrologerExColor,
                 ),
                 CustomText(
                   textKey: "${astro.reviews?.length ?? 0} Reviews",
-                  fontSize: 16,
+                  fontSize: 13,
+                  color: AppTheme.astrologerExColor,
                 ),
               ],
             ),
@@ -281,21 +278,21 @@ class AstrologerDetailsScreen extends StatelessWidget {
                   return Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2.0),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        Expanded(child: CustomText(textKey: "$stars ")),
+                        CustomText(textKey: "$stars ",color: AppTheme.astrologerExColor,),
                         const Expanded(
                           child: Icon(Icons.star,
                               size: 18,
-                              color: Color.fromARGB(255, 255, 231, 16)),
+                              color: Color(0xffF7B124)),
                         ),
-                        width10,
+                        width5,
                         Expanded(
                           flex: 5,
                           child: LinearProgressIndicator(
                             value: (5 - index) / 5,
-                            color: AppTheme.primaryColor,
-                            backgroundColor: Colors.orange.shade100,
+                            color: AppTheme.astrologerExpertiesColor,
+                            backgroundColor: Color(0xffE4E8EB),
                           ),
                         )
                       ],
@@ -345,6 +342,7 @@ class AstrologerDetailsScreen extends StatelessWidget {
                                   textKey: review.client?.name ?? 'Anonymous',
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
+                                  color: AppTheme.astrologerExColor,
                                 ),
                                 CustomText(
                                   textKey: Utils.getDateTimeInFormOfDDMMYY(dateTimeValue: review.createdAt) ?? '',
@@ -425,11 +423,11 @@ class AstrologerDetailsScreen extends StatelessWidget {
         color: Colors.white,
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           if (hasAudio)
             CustomBgButton(
-              icon: Iconsax.call5,
+              icon: Icons.call,
               label: "Audio",
               onTap: () {
                 controller.addBooking(
@@ -442,7 +440,9 @@ class AstrologerDetailsScreen extends StatelessWidget {
             ),
           if (hasVideo)
             CustomBgButton(
-              icon: Iconsax.video5,
+              icon: Icons.videocam,
+              //Iconsax.video,
+
               label: "Video",
               onTap: () {
                 controller.addBooking(
@@ -474,10 +474,12 @@ class AstrologerDetailsScreen extends StatelessWidget {
   Widget _buildStatColumn(String value, String label) {
     return Column(
       children: [
-        CustomText(textKey: value, fontWeight: FontWeight.bold),
+
         if (label.isNotEmpty) height5,
         if (label.isNotEmpty)
-          CustomText(textKey: label, fontSize: 12, color: Colors.grey),
+          CustomText(textKey: label, fontSize: 14, color: AppTheme.astrologerExColor,fontWeight: FontWeight.w500,),
+        SizedBox(height: 5,),
+        CustomText(textKey: value, fontWeight:FontWeight.w600,color: AppTheme.astrologerExpertiesColor,),
       ],
     );
   }
@@ -504,20 +506,20 @@ class CustomBgButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.green),
+          border: Border.all(color: Color(0xff05C760)),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [
-            Icon(icon, color: Colors.green),
+            Icon(icon, color: Color(0xff05C760)),
             width5,
             CustomText(
               textKey: label,
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: Colors.green,
+              color: Color(0xff05C760),
             ),
           ],
         ),

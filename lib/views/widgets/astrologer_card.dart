@@ -45,7 +45,7 @@ class AstrologerCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: AppTheme.border),
+            border: Border.all(color: AppTheme.border2,width: 0.8),
             borderRadius: BorderRadius.circular(15),
           ),
           margin: const EdgeInsets.symmetric(vertical: 8),
@@ -75,20 +75,28 @@ class AstrologerCard extends StatelessWidget {
                         ),
                         // Add astrologer image here if needed
                       ),
-                      Positioned(
+                      const Positioned(
                         bottom: 0,
                         right: 0,
-                        child: Container(
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                            color: astro.availabilityStatus == 'online'
-                                ? Colors.green.shade500
-                                : Colors.red.shade500,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 2),
-                          ),
+
+
+                        child: CircleAvatar(
+                          backgroundColor: Colors.white,
+                          radius: 11,
+                          child: Icon(Iconsax.verify5,
+                              color: Color(0xff78C71A), size: 21),
                         ),
+                        // child: Container(
+                        //   width: 20,
+                        //   height: 20,
+                        //   decoration: BoxDecoration(
+                        //     color: astro.availabilityStatus == 'online'
+                        //         ? Colors.green.shade500
+                        //         : Colors.red.shade500,
+                        //     shape: BoxShape.circle,
+                        //     border: Border.all(color: Colors.white, width: 2),
+                        //   ),
+                        // ),
                       ),
                     ],
                   ),
@@ -106,31 +114,34 @@ class AstrologerCard extends StatelessWidget {
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            const SizedBox(width: 4),
-                            const Icon(Iconsax.verify5,
-                                color: Colors.green, size: 16),
+                            // const SizedBox(width: 4),
+                            // const Icon(Iconsax.verify5,
+                            //     color: Colors.green, size: 16),
                           ],
                         ),
+                        height5,
+
                         CustomText(
                           textKey:
                               // 'Exp - 2 •  ${GetStringUtils(astro.gender)?.capitalize ?? 'Male'}',
                               'Exp - ${astro.experienceYear ?? '0'} Years',
-                          fontSize: 14,
-                          color: Colors.grey,
+                          fontSize: 13,
+                          color: AppTheme.astrologerExperienceColor,
                         ),
+                        // CustomText(
+                        //   fontSize: 14,
+                        //   textKey:
+                        //       GetStringUtils(astro.gender)?.capitalize ?? '',
+                        //   color: Colors.grey,
+                        // ),
+                        height5,
                         CustomText(
-                          fontSize: 14,
-                          textKey:
-                              GetStringUtils(astro.gender)?.capitalize ?? '',
-                          color: Colors.grey,
-                        ),
-                        CustomText(
-                          fontSize: 14,
+                          fontSize: 13,
                           maxLine: 2,
                           textKey: (astro.languages ?? [])
                               .map((e) => e.language?.name?.trim())
                               .join(', '),
-                          color: Colors.grey,
+                          color: AppTheme.astrologerLanguageColor,
                         ),
                       ],
                     ),
@@ -140,7 +151,7 @@ class AstrologerCard extends StatelessWidget {
                     children: [
                       DecoratedBox(
                         decoration: const BoxDecoration(
-                          color: AppTheme.primaryColor,
+                          //color: AppTheme.primaryColor,
                           borderRadius: BorderRadius.all(Radius.circular(5)),
                         ),
                         child: Padding(
@@ -148,14 +159,14 @@ class AstrologerCard extends StatelessWidget {
                               horizontal: 8, vertical: 4),
                           child: CustomText(
                             textKey: '${astro.averageRating ?? '0'} ★',
-                            color: Colors.white,
+                            color: AppTheme.primaryColor ,fontSize: 17,
                           ),
                         ),
                       ),
-                      height5,
+                     // height5,
                       CustomText(
                         textKey: '${astro.totalClient} clients',
-                        color: Colors.grey,
+                        color: AppTheme.astrologerLanguageColor,
                         fontSize: 12,
                       ),
                       height5,
@@ -173,7 +184,7 @@ class AstrologerCard extends StatelessWidget {
                             isFav ? Iconsax.heart5 : Iconsax.heart,
                             color: isFav
                                 ? const Color.fromARGB(255, 227, 15, 15)
-                                : null,
+                                : AppTheme.astrologerFavIconColor,
                           );
                         }),
                       )
@@ -206,45 +217,52 @@ class AstrologerCard extends StatelessWidget {
                               const Icon(
                                 Iconsax.message,
                                 size: 20,
+                                color: AppTheme.astrologerLanguageColor,
+
+
                               ),
                               width5,
                               const CustomText(
-                                textKey: 'Chat ',
+                                textKey: 'Chat',
                                 fontSize: 12,
+                                color: AppTheme.astrologerLanguageColor,
                               ),
                               CustomText(
                                 textKey:
                                     '₹ ${availableService?.price ?? '0'}/Min',
                                 fontSize: 14,
+                                color: AppTheme.astrologerLanguageColor,
                               ),
+
+                              Text("check")
                             ],
                           ),
-                          ChatBtn(
-                            onTapBtn: () {
-                              if (auth.isNotLoggedIn()) {
-                                Get.to(() => const IntroScreen());
-                                return;
-                              }
-
-                              controller.addBooking(
-                                astroId: astro.id.toString(),
-                                servicePriceId: availableService?.id.toString(),
-                                serviceType:
-                                    availableService?.serviceType ?? '',
-                                astro: astro,
-                              );
-                            },
-                            isOnline: astro.availabilityStatus == 'online',
-                            icon:
-                                availableService?.availabilityStatus == 'online'
-                                    ? Iconsax.message5
-                                    : Iconsax.message_remove5,
-                            name: availableService?.serviceType ?? 'Service',
-                            bgColor:
-                                availableService?.availabilityStatus == 'online'
-                                    ? Colors.green
-                                    : Colors.red,
-                          ),
+                          // ChatBtn(
+                          //   onTapBtn: () {
+                          //     if (auth.isNotLoggedIn()) {
+                          //       Get.to(() => const IntroScreen());
+                          //       return;
+                          //     }
+                          //
+                          //     controller.addBooking(
+                          //       astroId: astro.id.toString(),
+                          //       servicePriceId: availableService?.id.toString(),
+                          //       serviceType:
+                          //           availableService?.serviceType ?? '',
+                          //       astro: astro,
+                          //     );
+                          //   },
+                          //   isOnline: astro.availabilityStatus == 'online',
+                          //   icon:
+                          //       availableService?.availabilityStatus == 'online'
+                          //           ? Iconsax.message5
+                          //           : Iconsax.message_remove5,
+                          //   name: availableService?.serviceType ?? 'Service',
+                          //   bgColor:
+                          //       availableService?.availabilityStatus == 'online'
+                          //           ? Colors.green
+                          //           : Colors.red,
+                          // ),
                         ],
                       )
                     : (availableService?.availabilityStatus == 'offline' ||
@@ -256,6 +274,7 @@ class AstrologerCard extends StatelessWidget {
                                 const Icon(
                                   Iconsax.message,
                                   size: 20,
+
                                 ),
                                 width5,
                                 CustomText(
@@ -503,7 +522,7 @@ class AstrologerCallCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: AppTheme.border),
+            border: Border.all(color: AppTheme.border2,width: 0.8),
             borderRadius: BorderRadius.circular(15),
           ),
           margin: const EdgeInsets.symmetric(vertical: 8),
@@ -533,20 +552,27 @@ class AstrologerCallCard extends StatelessWidget {
                         ),
                         // Add astrologer image here if needed
                       ),
-                      Positioned(
+                      const Positioned(
                         bottom: 0,
                         right: 0,
-                        child: Container(
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                            color: astro.availabilityStatus == 'online'
-                                ? Colors.green.shade500
-                                : Colors.red.shade500,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 2),
-                          ),
+
+                        child:  CircleAvatar(
+                          backgroundColor: Colors.white,
+                          radius:11 ,
+                          child: Icon(Iconsax.verify5,
+                              color: Color(0xff78C71A), size: 21),
                         ),
+                        // child: Container(
+                        //   width: 20,
+                        //   height: 20,
+                        //   decoration: BoxDecoration(
+                        //     color: astro.availabilityStatus == 'online'
+                        //         ? Colors.green.shade500
+                        //         : Colors.red.shade500,
+                        //     shape: BoxShape.circle,
+                        //     border: Border.all(color: Colors.white, width: 2),
+                        //   ),
+                        // ),
                       ),
                     ],
                   ),
@@ -554,6 +580,7 @@ class AstrologerCallCard extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+
                       children: [
                         Row(
                           children: [
@@ -564,29 +591,34 @@ class AstrologerCallCard extends StatelessWidget {
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            const SizedBox(width: 4),
-                            const Icon(Iconsax.verify5,
-                                color: Colors.green, size: 16),
+                            // const SizedBox(width: 4),
+                            // const Icon(Iconsax.verify5,
+                            //     color: Colors.green, size: 16),
                           ],
                         ),
+                        height5,
                         CustomText(
-                          fontSize: 14,
+                          fontSize: 13,
                           textKey: 'Exp - ${astro.experienceYear ?? '0'} Years',
-                          color: Colors.grey,
+                          color: AppTheme.astrologerExperienceColor,
+                          //color: Colors.grey,
+
                         ),
+                        height5,
+                        // CustomText(
+                        //   textKey:
+                        //       GetStringUtils(astro.gender)?.capitalize ?? '',
+                        //   color: Colors.grey,
+                        //   fontSize: 14,
+                        // ),
                         CustomText(
-                          textKey:
-                              GetStringUtils(astro.gender)?.capitalize ?? '',
-                          color: Colors.grey,
-                          fontSize: 14,
-                        ),
-                        CustomText(
-                          fontSize: 14,
+                          fontSize: 13,
                           maxLine: 2,
                           textKey: (astro.languages ?? [])
                               .map((e) => e.language?.name?.trim())
                               .join(', '),
-                          color: Colors.grey,
+                          color: AppTheme.astrologerLanguageColor,
+                          //color: Colors.grey,
                         ),
                       ],
                     ),
@@ -596,7 +628,7 @@ class AstrologerCallCard extends StatelessWidget {
                     children: [
                       DecoratedBox(
                         decoration: const BoxDecoration(
-                          color: AppTheme.primaryColor,
+                          //color: AppTheme.primaryColor,
                           borderRadius: BorderRadius.all(Radius.circular(5)),
                         ),
                         child: Padding(
@@ -604,14 +636,14 @@ class AstrologerCallCard extends StatelessWidget {
                               horizontal: 8, vertical: 4),
                           child: CustomText(
                             textKey: '${astro.averageRating ?? '0'} ★',
-                            color: Colors.white,
+                            color: AppTheme.primaryColor,fontSize: 17,
                           ),
                         ),
                       ),
-                      height5,
+                   //   height1,
                       CustomText(
                         textKey: '${astro.totalClient} clients',
-                        color: Colors.grey,
+                        color: AppTheme.astrologerLanguageColor,
                         fontSize: 12,
                       ),
                       height5,
@@ -628,7 +660,7 @@ class AstrologerCallCard extends StatelessWidget {
                             isFav ? Iconsax.heart5 : Iconsax.heart,
                             color: isFav
                                 ? const Color.fromARGB(255, 227, 15, 15)
-                                : null,
+                                : AppTheme.astrologerFavIconColor,
                           );
                         }),
                       )
@@ -683,15 +715,18 @@ class AstrologerCallCard extends StatelessWidget {
                         const Icon(
                           Iconsax.call,
                           size: 20,
+                          color: AppTheme.astrologerLanguageColor,
                         ),
                         width5,
                         const CustomText(
                           textKey: 'Audio ',
                           fontSize: 12,
+                          color: AppTheme.astrologerLanguageColor,
                         ),
                         CustomText(
                           textKey: '₹ ${callService?.price ?? '0'}/Min',
                           fontSize: 14,
+                          color: AppTheme.astrologerLanguageColor,
                         ),
                       ],
                     ),
@@ -835,7 +870,7 @@ class AstrologerVideoCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: AppTheme.border),
+            border: Border.all(color: AppTheme.border2,width: 0.8),
             borderRadius: BorderRadius.circular(15),
           ),
           margin: const EdgeInsets.symmetric(vertical: 8),
@@ -865,20 +900,27 @@ class AstrologerVideoCard extends StatelessWidget {
                         ),
                         // Add astrologer image here if needed
                       ),
-                      Positioned(
+                      const Positioned(
                         bottom: 0,
                         right: 0,
-                        child: Container(
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                            color: astro.availabilityStatus == 'online'
-                                ? Colors.green.shade500
-                                : Colors.red.shade500,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 2),
-                          ),
+                        child: CircleAvatar(
+                          backgroundColor: Colors.white,
+                          radius: 11,
+                          child: Icon(Iconsax.verify5,
+                              color: Color(0xff78C71A), size: 21),
                         ),
+                        // Container(
+                        //
+                        //   width: 20,
+                        //   height: 20,
+                        //   decoration: BoxDecoration(
+                        //     color: astro.availabilityStatus == 'online'
+                        //         ? Colors.green.shade500
+                        //         : Colors.red.shade500,
+                        //     shape: BoxShape.circle,
+                        //     border: Border.all(color: Colors.white, width: 2),
+                        //   ),
+                        // ),
                       ),
                     ],
                   ),
@@ -897,28 +939,30 @@ class AstrologerVideoCard extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 4),
-                            const Icon(Iconsax.verify5,
-                                color: Colors.green, size: 16),
+                            // const Icon(Iconsax.verify5,
+                            //     color: Colors.green, size: 16),
                           ],
                         ),
+                        height5,
                         CustomText(
                           textKey: 'Exp - ${astro.experienceYear ?? '0'} Years',
-                          color: Colors.grey,
-                          fontSize: 14,
+                          color: AppTheme.astrologerExperienceColor,
+                          fontSize: 13,
                         ),
+                        // CustomText(
+                        //   textKey:
+                        //       GetStringUtils(astro.gender)?.capitalize ?? '',
+                        //   color: Colors.grey,
+                        //   fontSize: 14,
+                        // ),
+                        height5,
                         CustomText(
-                          textKey:
-                              GetStringUtils(astro.gender)?.capitalize ?? '',
-                          color: Colors.grey,
-                          fontSize: 14,
-                        ),
-                        CustomText(
-                          fontSize: 14,
+                          fontSize: 13,
                           maxLine: 2,
                           textKey: (astro.languages ?? [])
                               .map((e) => e.language?.name?.trim())
                               .join(', '),
-                          color: Colors.grey,
+                          color: AppTheme.astrologerLanguageColor,
                         ),
                       ],
                     ),
@@ -928,7 +972,7 @@ class AstrologerVideoCard extends StatelessWidget {
                     children: [
                       DecoratedBox(
                         decoration: const BoxDecoration(
-                          color: AppTheme.primaryColor,
+                         // color: AppTheme.primaryColor,
                           borderRadius: BorderRadius.all(Radius.circular(5)),
                         ),
                         child: Padding(
@@ -936,12 +980,13 @@ class AstrologerVideoCard extends StatelessWidget {
                               horizontal: 8, vertical: 4),
                           child: CustomText(
                             textKey: '${astro.averageRating ?? '0'} ★',
-                            color: Colors.white,
+                            color: AppTheme.primaryColor,
+                            fontSize: 17,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      height5,
+                      // const SizedBox(height: 6),
+                      // height5,
                       CustomText(
                         textKey: '${astro.totalClient} clients',
                         color: Colors.grey,
@@ -961,7 +1006,7 @@ class AstrologerVideoCard extends StatelessWidget {
                             isFav ? Iconsax.heart5 : Iconsax.heart,
                             color: isFav
                                 ? const Color.fromARGB(255, 227, 15, 15)
-                                : null,
+                                : AppTheme.astrologerFavIconColor,
                           );
                         }),
                       )
@@ -993,15 +1038,18 @@ class AstrologerVideoCard extends StatelessWidget {
                         const Icon(
                           Iconsax.video,
                           size: 20,
+                          color: AppTheme.astrologerLanguageColor,
                         ),
                         width5,
                         const CustomText(
                           textKey: 'Video ',
                           fontSize: 12,
+                          color: AppTheme.astrologerLanguageColor,
                         ),
                         CustomText(
                           textKey: '₹ ${callService?.price ?? '0'}/Min',
                           fontSize: 14,
+                          color: AppTheme.astrologerLanguageColor,
                         ),
                       ],
                     ),
@@ -1113,7 +1161,7 @@ Widget _buildSkill(String text) {
       border: Border.all(color: AppTheme.primaryColor),
     ),
     child:
-        CustomText(textKey: text, fontSize: 11, color: AppTheme.primaryColor),
+        CustomText(textKey: text, fontSize: 11, color: AppTheme.astrologerExpertiesColor),
   );
 }
 

@@ -94,7 +94,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               },
               child: const CustomText(
                 textKey: 'Submit',
-                color: AppTheme.primaryColor,
+                color: AppTheme.primaryColor,fontSize: 16,
               )),
           width15,
         ],
@@ -104,6 +104,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+
             children: [
               const SizedBox(height: 20),
               Obx(
@@ -266,7 +267,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               const SizedBox(height: 5),
               CustomTextField(
                 readOnly: true,
-                maxLine: 3,
+                maxLine: 1,
                 suffixIcon: IconButton(
                     onPressed: () {
                       _showMultiSelect(context);
@@ -275,6 +276,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 controller: auth.languageCtrl,
                 hintText: 'Hindi , english',
               ),
+
+              height10
             ],
           ),
         ),

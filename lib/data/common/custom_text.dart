@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../views/theme/app_theme.dart';
+
 class CustomText extends StatelessWidget {
   final String textKey;
   final double? fontSize;
@@ -26,8 +28,8 @@ class CustomText extends StatelessWidget {
       maxLines: maxLine,
       textKey.tr, // Localization support
       overflow: TextOverflow.ellipsis,
-      style: GoogleFonts.poppins( // Apply Google Fonts
-        fontSize: fontSize ?? 15,
+      style: GoogleFonts.inter( // Apply Google Fonts
+        fontSize: fontSize ?? 14,
         color: color ?? Colors.black,
         fontWeight: fontWeight,
       ),
@@ -73,7 +75,7 @@ class CustomReadMoreTextState extends State<CustomReadMoreText> {
           text: widget.textKey.tr,
           style: GoogleFonts.poppins(
             fontSize: widget.fontSize ?? 15,
-            color: widget.color ?? Colors.black,
+            color: widget.color ?? Color(0xff1F1F1F),
             fontWeight: widget.fontWeight,
           ),
         );
@@ -176,8 +178,17 @@ class CustomDynamicText extends StatelessWidget {
       textKey.capitalizeFirst ?? '', // Capitalize the first letter
       overflow: TextOverflow.ellipsis,
       style: GoogleFonts.poppins( // Apply Google Fonts
-        fontSize: fontSize ?? 15,
-        color: color ?? Colors.black,
+        fontSize: fontSize ?? 16,
+
+
+        color: color ?? AppTheme.astrologerNameColor,
+
+
+
+
+
+
+
         fontWeight: fontWeight,
       ),
       textAlign: textAlign,

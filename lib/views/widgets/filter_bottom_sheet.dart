@@ -124,274 +124,562 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       } else if (controller.filterData.value.data == null) {
         return const Center(child: Text('No filter available'));
       }
-
-      return SizedBox(
-        height: MediaQuery.of(context).size.height * 0.88,
-        child: Row(
+      return Container(
+        decoration: const BoxDecoration(color: Colors.white),
+        height: MediaQuery.of(context).size.height * 0.80,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Left filter categories
-            Container(
-              margin: const EdgeInsets.only(top: 80),
-              width: 112,
-              color: AppTheme.primaryColor.withOpacity(0.05),
-              child: ListView.builder(
-                itemCount: filterTypes.length,
-                itemBuilder: (context, index) {
-                  final type = filterTypes[index];
-                  final isSelected = selectedFilterType == type;
-                  return GestureDetector(
-                    onTap: () => setState(() => selectedFilterType = type),
-                    child: Container(
-                      color: isSelected
-                          ? AppTheme.primaryColor
-                          : Colors.transparent,
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 16, horizontal: 12),
-                      child: CustomText(
-                        textKey: type,
-                        color:
-                            isSelected ? Colors.white : AppTheme.primaryColor,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  );
-                },
+            // Title + Close Row
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+              child: Row(
+                children: [
+                  const CustomText(
+                    textKey: "Sort & Filter",
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xff3D4852),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.close, color: AppTheme.black),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ],
               ),
             ),
+            const Divider( height: 0,
+              thickness: 0.4,
+            ),
 
-            // Right filter options
+            // Main content row (filters)
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 15, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Title + Close
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              // Clear local selected values (in your bottom sheet widget)
-                              selectedValues
-                                  .forEach((key, value) => value.clear());
-
-                              // Clear controller's selected values
-                              controller.selectedValues
-                                  .forEach((key, value) => value.clear());
-
-                              // Reset controller's selectedFilter to empty
-                              controller.selectedFilter.value = FilterModel(
-                                sortBy: [],
-                                skills: [],
-                                languages: [],
-                                expertises: [],
-                                gender: [],
-                                country: [],
-                              );
-
-                              // Call API with cleared filter
-                              if (widget.serviceType == 'chat') {
-                                controller.getAstrologersForChat(
-                                    controller.selectedFilter.value);
-                              } else if (widget.serviceType == 'video') {
-                                controller.getAstrologersForVideo(
-                                    controller.selectedFilter.value);
-                              } else {
-                                controller.getAstrologersForCall(
-                                    controller.selectedFilter.value);
-                              }
-
-                              // Close bottom sheet
-                              Navigator.pop(context);
-                            });
-                          },
-                          child: const CustomText(
-                            textKey: "Clear",
-                            fontSize: 16,
-                            color: AppTheme.primaryColor,
-                            fontWeight: FontWeight.w600,
+              child: Row(
+                children: [
+                  // Left filter categories
+                  Container(
+                    //margin: const EdgeInsets.only(top: 10),
+                    width: 125,
+                    color: const Color(0xffBB613A).withOpacity(0.05),
+                    child: ListView.builder(
+                      itemCount: filterTypes.length,
+                      itemBuilder: (context, index) {
+                        final type = filterTypes[index];
+                        final isSelected = selectedFilterType == type;
+                        return GestureDetector(
+                          onTap: () =>
+                              setState(() => selectedFilterType = type),
+                          child: Container(
+                            color: isSelected
+                                ? AppTheme.primaryColor
+                                : Colors.transparent,
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 15, horizontal: 12),
+                            child: CustomText(
+                              textKey: type,
+                              color: isSelected
+                                  ? Colors.white
+                                  : AppTheme.primaryColor,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                        const CustomText(
-                          textKey: "Sort & Filter",
-                          fontSize: 20,
-                          fontWeight: FontWeight.w500,
-                          color: AppTheme.black,
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.close, color: AppTheme.black),
-                          onPressed: () => Navigator.pop(context),
-                        ),
-                      ],
+                        );
+                      },
                     ),
-                    const Divider(),
+                  ),
 
-                    // Options list
-                    Expanded(
-                      child: ListView(
-                        children: getOptionsForType(selectedFilterType)
-                            .map(
-                              (option) => GestureDetector(
-                                // onTap: () {
-                                //   setState(() {
-                                //     final currentSet =
-                                //         selectedValues[selectedFilterType]!;
-                                //     if (currentSet.contains(option)) {
-                                //       currentSet.remove(option);
-                                //     } else {
-                                //       currentSet.add(option);
-                                //     }
-                                //   });
-                                // },
-                                onTap: () {
-                                  setState(() {
-                                    final currentSet =
-                                        selectedValues[selectedFilterType]!;
-                                    if (selectedFilterType == 'Sort by') {
-                                      // "Sort by" ke liye single selection
-                                      currentSet.clear();
-                                      currentSet.add(option);
-                                    } else {
-                                      // Baaki filters me multiple selection allowed
-                                      if (currentSet.contains(option)) {
-                                        currentSet.remove(option);
+                  // Right filter options
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 15, 16, 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Row: Select all (left) and Clear (right)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      final options =
+                                          getOptionsForType(selectedFilterType);
+                                      final currentSet =
+                                          selectedValues[selectedFilterType]!;
+
+                                      if (selectedFilterType == 'Sort by') {
+                                        currentSet
+                                          ..clear()
+                                          ..addAll(options.isNotEmpty
+                                              ? {options.first}
+                                              : {});
                                       } else {
-                                        currentSet.add(option);
+                                        currentSet
+                                          ..clear()
+                                          ..addAll(options);
                                       }
-                                    }
-                                  });
-                                },
-
-                                child: Container(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 12),
-                                  child: Row(
-                                    children: [
-                                      width5,
-                                      Container(
-                                        width: 20,
-                                        height: 20,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                            color: selectedValues[
-                                                        selectedFilterType]!
-                                                    .contains(option)
-                                                ? AppTheme.primaryColor
-                                                : Colors.grey,
-                                            width: 2,
-                                          ),
-                                        ),
-                                        child:
-                                            selectedValues[selectedFilterType]!
-                                                    .contains(option)
-                                                ? Center(
-                                                    child: Container(
-                                                      width: 10,
-                                                      height: 10,
-                                                      decoration:
-                                                          const BoxDecoration(
-                                                        shape: BoxShape.circle,
-                                                        color: AppTheme
-                                                            .primaryColor,
-                                                      ),
-                                                    ),
-                                                  )
-                                                : null,
-                                      ),
-                                      width10,
-                                      CustomText(
-                                        textKey: option,
-                                        fontSize: 14,
-                                      ),
-                                    ],
+                                    });
+                                  },
+                                  child: const CustomText(
+                                    textKey: 'Select all',
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color(0xff3D4852),
                                   ),
                                 ),
-                              ),
-                            )
-                            .toList(),
-                      ),
-                    ),
-
-                    // Apply Button
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppTheme.primaryColor,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                                GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      selectedValues[selectedFilterType]!
+                                          .clear();
+                                    });
+                                  },
+                                  child: const CustomText(
+                                    textKey: 'Clear',
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color(0xff3D4852),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        onPressed: () {
-                          final selectedSortByFilterKeys =
-                              selectedValues['Sort by']!
-                                  .map((name) => sortByNameFilterKeyMap[name])
-                                  .whereType<String>()
-                                  .toList();
 
-                          final selectedSkillIds = selectedValues['Skill']!
-                              .map((name) => skillNameIdMap[name])
-                              .whereType<int>()
-                              .map((id) => id.toString())
-                              .toList();
+                          // Options list
+                          Expanded(
+                            child: ListView(
+                              children: getOptionsForType(selectedFilterType)
+                                  .map(
+                                    (option) => GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          final currentSet = selectedValues[
+                                              selectedFilterType]!;
+                                          if (selectedFilterType == 'Sort by') {
+                                            currentSet.clear();
+                                            currentSet.add(option);
+                                          } else {
+                                            if (currentSet.contains(option)) {
+                                              currentSet.remove(option);
+                                            } else {
+                                              currentSet.add(option);
+                                            }
+                                          }
+                                        });
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 12),
+                                        child: Row(
+                                          children: [
+                                            width5,
+                                            Container(
+                                              width: 20,
+                                              height: 20,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                  color: selectedValues[
+                                                              selectedFilterType]!
+                                                          .contains(option)
+                                                      ? AppTheme.primaryColor
+                                                      : Colors.grey,
+                                                  width: 2,
+                                                ),
+                                              ),
+                                              child: selectedValues[
+                                                          selectedFilterType]!
+                                                      .contains(option)
+                                                  ? Center(
+                                                      child: Container(
+                                                        width: 10,
+                                                        height: 10,
+                                                        decoration:
+                                                            const BoxDecoration(
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color: AppTheme
+                                                              .primaryColor,
+                                                        ),
+                                                      ),
+                                                    )
+                                                  : null,
+                                            ),
+                                            width10,
+                                            CustomText(
+                                              textKey: option,
+                                              fontSize: 14,
+                                              color: AppTheme
+                                                  .languageFilterTextColor,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                            ),
+                          ),
 
-                          final selectedLanguageIds =
-                              selectedValues['Language']!
-                                  .map((name) => languageNameIdMap[name])
-                                  .whereType<int>()
-                                  .map((id) => id.toString())
-                                  .toList();
+                          // Apply Button
+                          const SizedBox(height: 16),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppTheme.primaryColor,
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 16),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              onPressed: () {
+                                final selectedSortByFilterKeys = selectedValues[
+                                        'Sort by']!
+                                    .map((name) => sortByNameFilterKeyMap[name])
+                                    .whereType<String>()
+                                    .toList();
 
-                          final selectedExpertiseIds =
-                              selectedValues['Experties']!
-                                  .map((name) => expertiseNameIdMap[name])
-                                  .whereType<int>()
-                                  .map((id) => id.toString())
-                                  .toList();
+                                final selectedSkillIds =
+                                    selectedValues['Skill']!
+                                        .map((name) => skillNameIdMap[name])
+                                        .whereType<int>()
+                                        .map((id) => id.toString())
+                                        .toList();
 
-                          final filter = FilterModel(
-                            sortBy: selectedSortByFilterKeys,
-                            skills: selectedSkillIds,
-                            languages: selectedLanguageIds,
-                            expertises: selectedExpertiseIds,
-                            gender: selectedValues['Gender']!.toList(),
-                            country: selectedValues['Country']!.toList(),
-                          );
+                                final selectedLanguageIds =
+                                    selectedValues['Language']!
+                                        .map((name) => languageNameIdMap[name])
+                                        .whereType<int>()
+                                        .map((id) => id.toString())
+                                        .toList();
 
-                          controller.updateFilter(filter);
+                                final selectedExpertiseIds =
+                                    selectedValues['Experties']!
+                                        .map((name) => expertiseNameIdMap[name])
+                                        .whereType<int>()
+                                        .map((id) => id.toString())
+                                        .toList();
 
-                          print("Final filter = ${filter.toJson()}");
+                                final filter = FilterModel(
+                                  sortBy: selectedSortByFilterKeys,
+                                  skills: selectedSkillIds,
+                                  languages: selectedLanguageIds,
+                                  expertises: selectedExpertiseIds,
+                                  gender: selectedValues['Gender']!.toList(),
+                                  country: selectedValues['Country']!.toList(),
+                                );
 
-                          if (widget.serviceType == 'chat') {
-                            controller.getAstrologersForChat(filter);
-                            controller.getAstrologersForChat(filter);
-                          } else if (widget.serviceType == 'video') {
-                            controller.getAstrologersForVideo(filter);
-                          } else {
-                            controller.getAstrologersForCall(filter);
-                          }
-                          Navigator.pop(context);
-                        },
-                        child: const CustomText(
-                          textKey: "Apply",
-                          fontSize: 16,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
+                                controller.updateFilter(filter);
+
+                                if (widget.serviceType == 'chat') {
+                                  controller.getAstrologersForChat(filter);
+                                } else if (widget.serviceType == 'video') {
+                                  controller.getAstrologersForVideo(filter);
+                                } else {
+                                  controller.getAstrologersForCall(filter);
+                                }
+                                Navigator.pop(context);
+                              },
+                              child: const CustomText(
+                                textKey: "Apply",
+                                fontSize: 16,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ],
         ),
       );
+
+      // return SizedBox(
+      //   height: MediaQuery.of(context).size.height * 0.88,
+      //   child: Row(
+      //     children: [
+      //       // Left filter categories
+      //       Container(
+      //         margin: const EdgeInsets.only(top: 70),
+      //         width: 112,
+      //         color: const Color(0xffBB613A).withOpacity(0.05),
+      //         child: ListView.builder(
+      //           itemCount: filterTypes.length,
+      //           itemBuilder: (context, index) {
+      //             final type = filterTypes[index];
+      //             final isSelected = selectedFilterType == type;
+      //             return GestureDetector(
+      //               onTap: () => setState(() => selectedFilterType = type),
+      //               child: Container(
+      //                 color: isSelected
+      //                     ? AppTheme.primaryColor
+      //                     : Colors.transparent,
+      //                 padding: const EdgeInsets.symmetric(
+      //                     vertical: 16, horizontal: 12),
+      //                 child: CustomText(
+      //                   textKey: type,
+      //                   color:
+      //                       isSelected ? Colors.white : AppTheme.primaryColor,
+      //                   fontWeight: FontWeight.w600,
+      //                 ),
+      //               ),
+      //             );
+      //           },
+      //         ),
+      //       ),
+
+      //       // Right filter options
+      //       Expanded(
+      //         child: Padding(
+      //           padding: const EdgeInsets.fromLTRB(16, 15, 16, 16),
+      //           child: Column(
+      //             crossAxisAlignment: CrossAxisAlignment.start,
+      //             children: [
+      //               // Title + Close
+      //               Row(
+      //                 mainAxisAlignment: MainAxisAlignment.start,
+      //                 children: [
+      //                   const CustomText(
+      //                     textKey: "Sort & Filter",
+      //                     fontSize: 18,
+      //                     fontWeight: FontWeight.w500,
+      //                     color: Color(0xff3D4852),
+      //                   ),
+      //                   const Spacer(),
+      //                   IconButton(
+      //                     icon: const Icon(Icons.close, color: AppTheme.black),
+      //                     onPressed: () => Navigator.pop(context),
+      //                   ),
+      //                 ],
+      //               ),
+      //               const Divider(),
+
+      //               // Row: Select all (left) and Clear (right) for current section
+      //               Padding(
+      //                 padding: const EdgeInsets.only(bottom: 6),
+      //                 child: Row(
+      //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      //                   children: [
+      //                     GestureDetector(
+      //                       onTap: () {
+      //                         setState(() {
+      //                           final options =
+      //                               getOptionsForType(selectedFilterType);
+      //                           final currentSet =
+      //                               selectedValues[selectedFilterType]!;
+
+      //                           if (selectedFilterType == 'Sort by') {
+      //                             currentSet
+      //                               ..clear()
+      //                               ..addAll(options.isNotEmpty
+      //                                   ? {options.first}
+      //                                   : {});
+      //                           } else {
+      //                             currentSet
+      //                               ..clear()
+      //                               ..addAll(options);
+      //                           }
+      //                         });
+      //                       },
+      //                       child: const CustomText(
+      //                         textKey: 'Select all',
+      //                         fontSize: 13,
+      //                         fontWeight: FontWeight.w500,
+      //                         color: Color(0xff3D4852),
+      //                       ),
+      //                     ),
+      //                     GestureDetector(
+      //                       onTap: () {
+      //                         setState(() {
+      //                           selectedValues[selectedFilterType]!.clear();
+      //                         });
+      //                       },
+      //                       child: const CustomText(
+      //                         textKey: 'Clear',
+      //                         fontSize: 13,
+      //                         fontWeight: FontWeight.w500,
+      //                         color: Color(0xff3D4852),
+      //                       ),
+      //                     ),
+      //                   ],
+      //                 ),
+      //               ),
+
+      //               // Options list
+      //               Expanded(
+      //                 child: ListView(
+      //                   children: getOptionsForType(selectedFilterType)
+      //                       .map(
+      //                         (option) => GestureDetector(
+      //                           // onTap: () {
+      //                           //   setState(() {
+      //                           //     final currentSet =
+      //                           //         selectedValues[selectedFilterType]!;
+      //                           //     if (currentSet.contains(option)) {
+      //                           //       currentSet.remove(option);
+      //                           //     } else {
+      //                           //       currentSet.add(option);
+      //                           //     }
+      //                           //   });
+      //                           // },
+      //                           onTap: () {
+      //                             setState(() {
+      //                               final currentSet =
+      //                                   selectedValues[selectedFilterType]!;
+      //                               if (selectedFilterType == 'Sort by') {
+      //                                 // "Sort by" ke liye single selection
+      //                                 currentSet.clear();
+      //                                 currentSet.add(option);
+      //                               } else {
+      //                                 // Baaki filters me multiple selection allowed
+      //                                 if (currentSet.contains(option)) {
+      //                                   currentSet.remove(option);
+      //                                 } else {
+      //                                   currentSet.add(option);
+      //                                 }
+      //                               }
+      //                             });
+      //                           },
+
+      //                           child: Container(
+      //                             padding:
+      //                                 const EdgeInsets.symmetric(vertical: 12),
+      //                             child: Row(
+      //                               children: [
+      //                                 width5,
+      //                                 Container(
+      //                                   width: 20,
+      //                                   height: 20,
+      //                                   decoration: BoxDecoration(
+      //                                     shape: BoxShape.circle,
+      //                                     border: Border.all(
+      //                                       color: selectedValues[
+      //                                                   selectedFilterType]!
+      //                                               .contains(option)
+      //                                           ? AppTheme.primaryColor
+      //                                           : Colors.grey,
+      //                                       width: 2,
+      //                                     ),
+      //                                   ),
+      //                                   child:
+      //                                       selectedValues[selectedFilterType]!
+      //                                               .contains(option)
+      //                                           ? Center(
+      //                                               child: Container(
+      //                                                 width: 10,
+      //                                                 height: 10,
+      //                                                 decoration:
+      //                                                     const BoxDecoration(
+      //                                                   shape: BoxShape.circle,
+      //                                                   color: AppTheme
+      //                                                       .primaryColor,
+      //                                                 ),
+      //                                               ),
+      //                                             )
+      //                                           : null,
+      //                                 ),
+      //                                 width10,
+      //                                 CustomText(
+      //                                   textKey: option,
+      //                                   fontSize: 14,
+      //                                   color: AppTheme.languageFilterTextColor,
+      //                                 ),
+      //                               ],
+      //                             ),
+      //                           ),
+      //                         ),
+      //                       )
+      //                       .toList(),
+      //                 ),
+      //               ),
+
+      //               // Apply Button
+      //               const SizedBox(height: 16),
+      //               SizedBox(
+      //                 width: double.infinity,
+      //                 child: ElevatedButton(
+      //                   style: ElevatedButton.styleFrom(
+      //                     backgroundColor: AppTheme.primaryColor,
+      //                     padding: const EdgeInsets.symmetric(vertical: 16),
+      //                     shape: RoundedRectangleBorder(
+      //                       borderRadius: BorderRadius.circular(10),
+      //                     ),
+      //                   ),
+      //                   onPressed: () {
+      //                     final selectedSortByFilterKeys =
+      //                         selectedValues['Sort by']!
+      //                             .map((name) => sortByNameFilterKeyMap[name])
+      //                             .whereType<String>()
+      //                             .toList();
+
+      //                     final selectedSkillIds = selectedValues['Skill']!
+      //                         .map((name) => skillNameIdMap[name])
+      //                         .whereType<int>()
+      //                         .map((id) => id.toString())
+      //                         .toList();
+
+      //                     final selectedLanguageIds =
+      //                         selectedValues['Language']!
+      //                             .map((name) => languageNameIdMap[name])
+      //                             .whereType<int>()
+      //                             .map((id) => id.toString())
+      //                             .toList();
+
+      //                     final selectedExpertiseIds =
+      //                         selectedValues['Experties']!
+      //                             .map((name) => expertiseNameIdMap[name])
+      //                             .whereType<int>()
+      //                             .map((id) => id.toString())
+      //                             .toList();
+
+      //                     final filter = FilterModel(
+      //                       sortBy: selectedSortByFilterKeys,
+      //                       skills: selectedSkillIds,
+      //                       languages: selectedLanguageIds,
+      //                       expertises: selectedExpertiseIds,
+      //                       gender: selectedValues['Gender']!.toList(),
+      //                       country: selectedValues['Country']!.toList(),
+      //                     );
+
+      //                     controller.updateFilter(filter);
+
+      //                     print("Final filter = ${filter.toJson()}");
+
+      //                     if (widget.serviceType == 'chat') {
+      //                       controller.getAstrologersForChat(filter);
+      //                       controller.getAstrologersForChat(filter);
+      //                     } else if (widget.serviceType == 'video') {
+      //                       controller.getAstrologersForVideo(filter);
+      //                     } else {
+      //                       controller.getAstrologersForCall(filter);
+      //                     }
+      //                     Navigator.pop(context);
+      //                   },
+      //                   child: const CustomText(
+      //                     textKey: "Apply",
+      //                     fontSize: 16,
+      //                     color: Colors.white,
+      //                     fontWeight: FontWeight.w600,
+      //                   ),
+      //                 ),
+      //               ),
+      //             ],
+      //           ),
+      //         ),
+      //       ),
+      //     ],
+      //   ),
+      // );
     });
   }
 }

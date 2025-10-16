@@ -74,7 +74,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   fieldWidth: 40,
                   activeColor: Colors.deepOrange,
                   selectedColor: Colors.orangeAccent,
-                  inactiveColor: Colors.grey.shade400,
+                  inactiveColor: Colors.grey.shade200,
                 ),
               ),
             ),
